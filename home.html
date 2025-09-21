@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forgotten Valor — Unsung Kings & Queens of India</title>
+
+  <!-- Google Fonts: Devanagari + Serif for English headings -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ----------------- Core Theme ----------------- */
+    :root{
+      --bg: #FFF6D8; /* light parchment yellow */
+      --maroon: #6F1D1B; /* deep maroon */
+      --gold: #C99A3A; /* warm gold */
+      --muted: #6b5e4a;
+      --card: rgba(255,255,255,0.85);
+      --radius: 12px;
+      --max-width: 1100px;
+    }
+
+    *{box-sizing: border-box}
+    body{
+      margin:0;
+      font-family: 'Playfair Display', Georgia, serif;
+      background: linear-gradient(180deg, var(--bg), #FFF7E0 120%);
+      color: #2b2b2b;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:24px}
+
+    /* ----------------- Header ----------------- */
+    header{
+      border:6px solid var(--maroon);
+      border-radius: 14px;
+      padding:10px 18px;
+      background: rgba(255,255,255,0.6);
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo-mark{
+      width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--maroon),#8B2B2A);
+      display:grid;place-items:center;color:var(--bg);font-weight:700;font-size:20px;box-shadow:0 6px 12px rgba(0,0,0,0.08);
+      border:3px solid var(--gold);
+    }
+    .site-title{line-height:1}
+    .site-title .h1{font-size:18px;font-weight:700}
+    .site-title .h2{font-size:12px;color:var(--muted);font-family: 'Noto Serif Devanagari', serif}
+
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:12px;align-items:center}
+    nav a{color:var(--maroon);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+    nav a:hover{background:rgba(111,29,27,0.06)}
+
+    /* Dropdown */
+    .dropdown{position:relative}
+    .dropdown-menu{position:absolute;top:40px;left:0;background:var(--card);border:3px solid var(--maroon);padding:12px;border-radius:10px;display:none;min-width:200px}
+    .dropdown:hover .dropdown-menu{display:block}
+    .dropdown-menu a{display:block;padding:6px 8px;color:var(--maroon)}
+
+    /* ----------------- Hero ----------------- */
+    .hero{
+      margin-top:20px;
+      display:grid;grid-template-columns:1fr 420px;gap:22px;align-items:center;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+      padding:32px;border-radius:var(--radius);border:4px solid var(--maroon);
+      box-shadow:0 14px 40px rgba(47,23,15,0.08);
+    }
+    .hero h1{font-size:34px;margin:0 0 10px;color:var(--maroon)}
+    .hero .sub{color:#5a4736;margin-bottom:18px}
+    .cta-row{display:flex;gap:12px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+    .btn-primary{background:var(--maroon);color:var(--bg);border:3px solid var(--gold)}
+    .btn-ghost{background:transparent;border:2px dashed rgba(111,29,27,0.12);color:var(--maroon)}
+
+    /* Hero visual */
+    .hero-visual{border-radius:var(--radius);height:320px;background-image:linear-gradient(135deg,rgba(111,29,27,0.06),rgba(201,154,58,0.04));padding:14px;border:4px solid var(--maroon);display:flex;flex-direction:column;justify-content:center;align-items:center}
+    .hero-visual img{max-width:100%;max-height:100%;border-radius:8px;object-fit:cover;filter:grayscale(10%) contrast(0.95)}
+
+    /* ----------------- Quick Links ----------------- */
+    .quick-links{display:flex;gap:12px;margin-top:18px}
+    .card{flex:1;padding:16px;border-radius:12px;background:var(--card);border:3px solid rgba(111,29,27,0.08);display:flex;align-items:center;gap:12px}
+    .card img{width:64px;height:64px;border-radius:8px;object-fit:cover;border:2px solid var(--maroon)}
+    .card .txt{font-weight:700;color:var(--maroon)}
+
+    /* ----------------- Featured Carousel ----------------- */
+    .carousel-wrap{margin-top:26px}
+    .carousel{display:flex;gap:12px;overflow:hidden;padding:6px}
+    .slide{min-width:260px;background:var(--card);border:3px solid var(--maroon);padding:14px;border-radius:12px}
+    .slide h3{margin:0 0 8px;font-size:18px;color:var(--maroon)}
+    .slide p{margin:0;color:#5a4736;font-size:14px}
+    .carousel-controls{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+    .small{font-size:13px;color:#6b5e4a}
+
+    /* ----------------- Stories Teaser ----------------- */
+    .stories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+    .story{background:var(--card);padding:14px;border-radius:10px;border:3px solid rgba(111,29,27,0.06)}
+    .story img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+
+    /* ----------------- Footer ----------------- */
+    footer{margin-top:28px;padding:18px;border-top:6px solid var(--maroon);border-radius:0 0 12px 12px;background:transparent}
+    footer .foot-inner{display:flex;align-items:center;justify-content:space-between}
+    footer .quote{font-family:'Noto Serif Devanagari', serif;color:var(--muted)}
+
+    /* ----------------- Responsive ----------------- */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .hero-visual{height:240px}
+      .stories{grid-template-columns:1fr 1fr}
+      nav ul{display:none}
+      header{flex-direction:column;align-items:flex-start}
+    }
+    @media (max-width:640px){
+      .stories{grid-template-columns:1fr}
+      .carousel{overflow-x:auto}
+      .quick-links{flex-direction:column}
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <div class="brand">
+        <div class="logo-mark">FV</div>
+        <div class="site-title">
+          <div class="h1">Forgotten Valor</div>
+          <div class="h2">विस्मृत वीर</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li class="dropdown">
+            <a href="#">Rulers ▾</a>
+            <div class="dropdown-menu">
+              <a href="#">By Region</a>
+              <a href="#">By Era</a>
+              <a href="#">By Gender</a>
+            </div>
+          </li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#stories">Stories</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card">
+        <h1>India's Unsung Heroes of Valor & Wisdom</h1>
+        <div class="sub">Stories of rulers who fought, led and shaped regions — yet remain less known. Discover their lives, reigns and legacies.</div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#timeline">Explore the Timeline</a>
+          <a class="btn btn-ghost" href="#rulers">Browse Rulers</a>
+        </div>
+
+        <div class="quick-links" style="margin-top:18px">
+          <a class="card" href="#timeline">
+            <img src="https://images.unsplash.com/photo-1546484959-f2b1c23a3f2d?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="timeline">
+            <div class="txt">Timeline</div>
+          </a>
+          <a class="card" href="#rulers">
+            <img src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="rulers">
+            <div class="txt">Rulers</div>
+          </a>
+          <a class="card" href="#stories">
+            <img src="https://images.unsplash.com/photo-1496317899792-9d7dbcd928a1?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="stories">
+            <div class="txt">Stories</div>
+          </a>
+        </div>
+
+      </div>
+
+      <div class="hero-visual">
+        <!-- Placeholder artwork montage -->
+        <img src="https://images.unsplash.com/photo-1558980394-0f2f9bd7b8f4?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="montage">
+        <div style="margin-top:12px;text-align:center;color:var(--muted);font-size:13px">Forts • Battlefields • Manuscripts</div>
+      </div>
+    </section>
+
+    <!-- FEATURED CAROUSEL -->
+    <section class="carousel-wrap">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h2 style="margin:0;color:var(--maroon)">Featured Rulers</h2>
+        <div class="carousel-controls small">
+          <button id="prev">◀</button>
+          <button id="next">▶</button>
+        </div>
+      </div>
+
+      <div class="carousel" id="carousel">
+        <article class="slide">
+          <h3>Rana Sanga</h3>
+          <p>Rajput king of Mewar — famed for his courage against invading forces and for uniting several Rajput clans.</p>
+          <div style="margin-top:10px"><a href="#rulers" class="small">Read more →</a></div>
+        </article>
+
+        <article class="slide">
+          <h3>Rani Abbakka Chouta</h3>
+          <p>Queen of Ullal who resisted the Portuguese with maritime tactics and local alliances.</p>
+          <div style="margin-top:10px"><a href="#rulers" class="small">Read more →</a></div>
+        </article>
+
+        <article class="slide">
+          <h3>Rani Durgavati</h3>
+          <p>Gond queen celebrated for heroic resistance and leadership in central India.</p>
+          <div style="margin-top:10px"><a href="#rulers" class="small">Read more →</a></div>
+        </article>
+
+        <article class="slide">
+          <h3>Raja Suheldev</h3>
+          <p>Legendary defender of the north — remembered in local ballads and folk-epics.</p>
+          <div style="margin-top:10px"><a href="#rulers" class="small">Read more →</a></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- STORIES TEASER -->
+    <section id="stories" style="margin-top:26px">
+      <h2 style="color:var(--maroon)">Stories</h2>
+      <div class="stories">
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1531177071274-1c64889b0167?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="abbakka">
+          <h4>Rani Abbakka Chouta: Defying a Fleet</h4>
+          <p>How a coastal queen used local knowledge and grit to push back a European naval threat.</p>
+          <div style="margin-top:8px"><a href="#" class="small">Read →</a></div>
+        </article>
+
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1556372206-0b0d4bdb0a7b?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="rana">
+          <h4>Rana Sanga: The Last Rajput Confederation</h4>
+          <p>A tale of alliances, bravery and the price of facing imperial powers.</p>
+          <div style="margin-top:8px"><a href="#" class="small">Read →</a></div>
+        </article>
+
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="durgavati">
+          <h4>Rani Durgavati: The Gond Warrior Queen</h4>
+          <p>Leadership, sacrifice and a battle that entered regional memory.</p>
+          <div style="margin-top:8px"><a href="#" class="small">Read →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY TEASER -->
+    <section id="gallery" style="margin-top:28px">
+      <h2 style="color:var(--maroon)">Gallery Preview</h2>
+      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+        <img src="https://images.unsplash.com/photo-1526481280698-cc962a9880f3?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" style="width:220px;height:140px;object-fit:cover;border-radius:8px;border:4px solid var(--maroon)" alt="fort">
+        <img src="https://images.unsplash.com/photo-1563201516-3f77d0b1b22a?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" style="width:220px;height:140px;object-fit:cover;border-radius:8px;border:4px solid var(--maroon)" alt="manuscript">
+        <img src="https://images.unsplash.com/photo-1528291151377-1f6a5405c9b4?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" style="width:220px;height:140px;object-fit:cover;border-radius:8px;border:4px solid var(--maroon)" alt="coins">
+      </div>
+      <div style="margin-top:10px"><a class="btn btn-ghost" href="#gallery">Open Gallery</a></div>
+    </section>
+
+    <footer>
+      <div class="foot-inner container" style="padding:0">
+        <div class="quote">इतिहास वही नहीं है जो याद रखा गया, बल्कि वह भी है जो भुला दिया गया।</div>
+        <div style="text-align:right">
+          <div style="font-weight:700;color:var(--maroon)">Forgotten Valor</div>
+          <div style="font-size:12px;color:var(--muted)">© 2025 • Built with care</div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Simple carousel shift
+    (function(){
+      const carousel = document.getElementById('carousel');
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+      const slideWidth = 272; // matching min-width + gap
+
+      prev.addEventListener('click',()=>{
+        carousel.scrollBy({left:-slideWidth,behavior:'smooth'})
+      })
+      next.addEventListener('click',()=>{
+        carousel.scrollBy({left:slideWidth,behavior:'smooth'})
+      })
+
+      // small touch support: allow dragging
+      let isDown=false,startX,scrollLeft;
+      carousel.addEventListener('mousedown', (e)=>{ isDown=true; carousel.classList.add('active'); startX=e.pageX - carousel.offsetLeft; scrollLeft=carousel.scrollLeft; });
+      carousel.addEventListener('mouseleave',()=>{isDown=false;carousel.classList.remove('active')});
+      carousel.addEventListener('mouseup',()=>{isDown=false;carousel.classList.remove('active')});
+      carousel.addEventListener('mousemove',(e)=>{if(!isDown) return; e.preventDefault(); const x=e.pageX - carousel.offsetLeft; const walk=(x-startX)*1; carousel.scrollLeft=scrollLeft-walk});
+
+    })();
+  </script>
+
+</body>
+</html>
